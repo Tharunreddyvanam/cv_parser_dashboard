@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">Analytics Dashboard</h3>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Total Candidates</h6>
+                <h3>{{ total }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Active</h6>
+                <h3>{{ active }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h6>Archived</h6>
+                <h3>{{ archived }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3">
+            <h6>Skills Distribution</h6>
+            <canvas id="skillsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3">
+            <h6>Experience Distribution (Years)</h6>
+            <canvas id="expChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+new Chart(document.getElementById("skillsChart"), {
+    type: "bar",
+    data: {
+        labels: {{ skill_labels | safe }},
+        datasets: [{
+            label: "Candidates",
+            data: {{ skill_values | safe }},
+            backgroundColor: "#2563eb"
+        }]
+    }
+});
+
+new Chart(document.getElementById("expChart"), {
+    type: "bar",
+    data: {
+        labels: {{ exp_labels | safe }},
+        datasets: [{
+            label: "Candidates",
+            data: {{ exp_values | safe }},
+            backgroundColor: "#16a34a"
+        }]
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">Candidate Dashboard</h3>
+            <a href="/archive" class="btn btn-outline-secondary btn-sm">
+                Archived Candidates
+            </a>
+        </div>
+
+        {% if candidates %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Experience</th>
+                        <th>Skills</th>
+                        <th class="text-center" style="width:120px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in candidates %}
+                    <tr>
+                        <td class="fw-semibold">{{ c.name }}</td>
+                        <td>{{ c.email }}</td>
+                        <td>{{ c.experience }} yrs</td>
+                        <td class="text-muted">{{ c.skills }}</td>
+                        <td class="text-center">
+                            <form method="post" action="/delete/{{ c.id }}">
+                                <button class="btn btn-outline-danger btn-sm"
+                                        title="Archive">
+                                    <i class="bi bi-archive"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center mb-0">
+            No candidates found.
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+
+        <!-- Upload -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h3 class="mb-2">Resume & Job Description Matching</h3>
+                <p class="text-muted mb-4">
+                    Skill comparison, experience, education and suitability analysis.
+                </p>
+
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Resume (PDF / DOCX)</label>
+                        <input type="file" name="resume" class="form-control" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Job Description</label>
+                        <textarea name="jd" rows="6" class="form-control" required></textarea>
+                    </div>
+
+                    <button class="btn btn-primary px-4">
+                        Analyze & Match
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% if result %}
+        <!-- Analysis -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+
+                <h4 class="text-success mb-3">Candidate Analysis</h4>
+
+                <div class="row mb-4">
+                    <div class="col-md-4"><strong>Experience:</strong> {{ result.experience }} yrs</div>
+                    <div class="col-md-4"><strong>Education:</strong> {{ result.education }}</div>
+                    <div class="col-md-4"><strong>Match Score:</strong> {{ result.match }}%</div>
+                </div>
+
+                <hr>
+
+                <!-- SKILL COMPARISON -->
+                <h5 class="mb-3">Skill Comparison</h5>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <h6 class="text-success">Matched Skills</h6>
+                        {% for s in result.matched_skills %}
+                            <span class="badge bg-success me-1 mb-1">{{ s }}</span>
+                        {% else %}
+                            <p class="text-muted small">None</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-danger">Missing JD Skills</h6>
+                        {% for s in result.missing_skills %}
+                            <span class="badge bg-danger me-1 mb-1">{{ s }}</span>
+                        {% else %}
+                            <p class="text-muted small">None</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-primary">Additional Resume Skills</h6>
+                        {% for s in result.extra_skills %}
+                            <span class="badge bg-primary me-1 mb-1">{{ s }}</span>
+                        {% else %}
+                            <p class="text-muted small">None</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- CHARTS -->
+                <h5 class="mb-3">Skill Analytics</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <canvas id="matchChart"></canvas>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if result %}
+<script>
+new Chart(document.getElementById("matchChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Matched", "Not Matched"],
+        datasets: [{
+            data: [{{ result.match }}, {{ 100 - result.match }}],
+            backgroundColor: ["#16a34a", "#e5e7eb"]
+        }]
+    }
+});
+
+new Chart(document.getElementById("skillsChart"), {
+    type: "bar",
+    data: {
+        labels: ["Resume Skills", "JD Skills", "Matched Skills"],
+        datasets: [{
+            label: "Skill Count",
+            data: [
+                {{ result.resume_skill_count }},
+                {{ result.jd_skill_count }},
+                {{ result.matched_skill_count }}
+            ],
+            backgroundColor: ["#2563eb", "#f59e0b", "#16a34a"]
+        }]
+    }
+});
+</script>
+{% endif %}
+
+{% endblock %}

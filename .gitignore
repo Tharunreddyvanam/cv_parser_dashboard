@@ -1,0 +1,22 @@
+# Virtual Environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Environment variables
+.env
+
+# Uploaded resumes
+uploads/
+archive/
+parsed_resumes/
+
+# OS files
+.DS_Store
+Thumbs.db
